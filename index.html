@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>文档差异比较</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Doc Diff</p>
+        <h1>文档差异比较</h1>
+      </div>
+      <div class="toolbar" aria-label="比较设置">
+        <label class="select-label">
+          上下文
+          <select id="contextSelect">
+            <option value="3" selected>3 行</option>
+            <option value="5">5 行</option>
+            <option value="-1">全部</option>
+          </select>
+        </label>
+        <span class="badge">忽略空行</span>
+        <button id="clearButton" class="secondary" type="button">清空</button>
+        <button id="compareButton" type="button">比较</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="input-grid" aria-label="文档输入">
+        <article class="input-panel">
+          <div class="panel-title">
+            <h2>原文档</h2>
+            <label class="file-button">
+              选择文件
+              <input id="leftFile" type="file" accept=".docx,.txt,.md,.csv,.json,.xml,.html,.htm,text/*,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            </label>
+          </div>
+          <span id="leftFileName" class="file-name">未选择文件</span>
+          <textarea id="leftText" spellcheck="false" placeholder="粘贴原文档内容"></textarea>
+        </article>
+
+        <article class="input-panel">
+          <div class="panel-title">
+            <h2>新文档</h2>
+            <label class="file-button">
+              选择文件
+              <input id="rightFile" type="file" accept=".docx,.txt,.md,.csv,.json,.xml,.html,.htm,text/*,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            </label>
+          </div>
+          <span id="rightFileName" class="file-name">未选择文件</span>
+          <textarea id="rightText" spellcheck="false" placeholder="粘贴新文档内容"></textarea>
+        </article>
+      </section>
+
+      <section class="result-panel" aria-label="差异结果">
+        <div class="result-header">
+          <div id="stats" class="stats"></div>
+          <div class="tabs" role="tablist" aria-label="展示方式">
+            <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="unified">统一视图</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="side">并排视图</button>
+          </div>
+        </div>
+
+        <p id="emptyState" class="empty-state">输入两份文档后开始比较</p>
+        <div id="unifiedView" class="diff-view"></div>
+        <div id="sideView" class="diff-view" hidden></div>
+      </section>
+    </main>
+
+    <script src="src/diff-core.js"></script>
+    <script src="src/document-reader.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

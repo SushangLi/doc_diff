@@ -1,0 +1,11 @@
+{
+  "name": "doc-diff-viewer",
+  "version": "1.0.0",
+  "description": "Visual document diff viewer that ignores blank lines.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8000"
+  }
+}
